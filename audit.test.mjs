@@ -1,0 +1,14 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {csv,audit} from './audit.mjs';
+const h='site_id,report_date,business_date\n';
+const o={from:'2024-02-29',to:'2024-03-01',sites:['A','B'],lag:1};
+test('BOM, CRLF, quoted comma/newline and escaped quote',()=>assert.deepEqual(csv('\uFEFFa,b\r\n"A,\n""B""",c'),[['a','b'],['A,\n"B"','c']]));
+test('malformed quoting rejected',()=>assert.throws(()=>csv('a,"b"c')));
+test('next-day date crosses month and leap day',()=>assert.equal(audit(h+'A,2024-03-01,2024-02-29',o).covered,1));
+test('duplicate does not improve coverage',()=>{const r=audit(h+'A,2024-03-01,\nA,2024-03-01,',o);assert.equal(r.covered,1);assert.equal(r.counts.duplicate,1);assert.equal(r.counts.missing,3);});
+test('wrong declared business date does not count as covered',()=>{const r=audit(h+'A,2024-03-01,2024-03-01',o);assert.equal(r.counts.date_mismatch,1);assert.equal(r.covered,0);});
+test('invalid calendar date, unknown site and outside-range separately flagged',()=>{const r=audit(h+'A,2024-02-30,\nC,2024-03-01,\nB,2024-03-03,',o);assert.equal(r.counts.invalid,1);assert.equal(r.counts.unexpected_site,1);assert.equal(r.counts.outside_range,1);});
+test('header-only report exposes all missing observations',()=>assert.equal(audit(h,o).counts.missing,4));
+test('missing columns or impossible dates are usage errors',()=>{assert.throws(()=>audit('anything',o));assert.throws(()=>audit(h,{...o,from:'2025-02-29'}));});
+test('clean report returns no issues',()=>assert.equal(audit(h+'A,2024-03-01,\nA,2024-03-02,\nB,2024-03-01,\nB,2024-03-02,',o).issues.length,0));
