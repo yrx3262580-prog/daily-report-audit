@@ -1,0 +1,42 @@
+{
+  "name": "@yrx3262580-prog/daily-report-audit",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Dependency-free offline CSV audit for missing daily reports, duplicates and business-date mismatches",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "daily-report-audit": "./audit.mjs"
+  },
+  "exports": "./audit.mjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test audit.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yrx3262580-prog/daily-report-audit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yrx3262580-prog/daily-report-audit/issues"
+  },
+  "homepage": "https://github.com/yrx3262580-prog/daily-report-audit#readme",
+  "keywords": [
+    "csv",
+    "data-quality",
+    "reporting",
+    "audit",
+    "offline"
+  ],
+  "files": [
+    "audit.mjs",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "example.csv",
+    "examples/"
+  ]
+}
