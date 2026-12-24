@@ -1,0 +1,23 @@
+name: Feature request / 功能建议
+description: Describe a real reporting workflow that could be improved
+title: "[Feature]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / 业务场景
+      description: What problem does the current tool not solve? Use fictional examples only.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Suggested behavior / 建议行为
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or constraints / 其他方案或约束
+    validations:
+      required: false
